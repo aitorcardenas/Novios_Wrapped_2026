@@ -310,7 +310,50 @@
     }
   });
 
+  /* =========================================================
+     5. CONTADOR EN TIEMPO REAL DESDE EL 25/06/2024
+     ========================================================= */
+
+  function updateRelationshipCounters() {
+    const yearsMonthsEl = document.getElementById('relYearsMonths');
+    const daysEl = document.getElementById('relDays');
+    const minutesEl = document.getElementById('relMinutes');
+    const secondsEl = document.getElementById('relSeconds');
+
+    if (!yearsMonthsEl || !daysEl || !minutesEl || !secondsEl) return;
+
+    const startDate = new Date(2024, 5, 25, 0, 0, 0); // 25 de junio de 2024
+    const now = new Date();
+    const diffMs = Math.max(0, now - startDate);
+
+    // Cálculo exacto de años y meses cumplidos
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+
+    if (now.getDate() < startDate.getDate()) {
+      months -= 1;
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    const totalDays = Math.floor(diffMs / 86400000);
+    const totalMinutes = Math.floor(diffMs / 60000);
+    const totalSeconds = Math.floor(diffMs / 1000);
+
+    const yearsText = `${years} ${years === 1 ? 'año' : 'años'}`;
+    const monthsText = `${months} ${months === 1 ? 'mes' : 'meses'}`;
+
+    yearsMonthsEl.textContent = `${yearsText} y ${monthsText}`;
+    daysEl.textContent = totalDays.toLocaleString('es-ES');
+    minutesEl.textContent = totalMinutes.toLocaleString('es-ES');
+    secondsEl.textContent = totalSeconds.toLocaleString('es-ES');
+  }
+
   // --- Arranque ---
   initProgressBars();
   initAudioPool();
+  updateRelationshipCounters();
+  setInterval(updateRelationshipCounters, 1000);
 })();

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1db954"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="960" fill="url(#g2)"/>
+  <path d="M360 470 C360 470 240 390 240 310 C240 265 275 235 315 235 C340 235 355 250 360 265 C365 250 380 235 405 235 C445 235 480 265 480 310 C480 390 360 470 360 470 Z" fill="rgba(255,255,255,0.9)"/>
+  <text x="360" y="570" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="38" font-weight="800">MI FOTO FAVORITA</text>
+  <text x="360" y="620" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="system-ui, sans-serif" font-size="22">Sustituye por vuestra mejor foto del 2026</text>
+  <text x="360" y="660" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="system-ui, sans-serif" font-size="18">assets/img/foto-favorita.jpg</text>
+</svg>

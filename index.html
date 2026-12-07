@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Nuestro 2026 Wrapped</title>
+
+  <!-- Tipografía principal: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Contenedor principal: 100dvh en móvil, marco 9:16 centrado en escritorio -->
+  <main class="stories-shell" id="storiesShell" aria-label="Nuestro 2026 Wrapped">
+
+    <!-- Barras de progreso superiores (se generan dinámicamente en script.js) -->
+    <header class="stories-topbar">
+      <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+
+      <div class="topbar-meta">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>2026 WRAPPED</span>
+        </div>
+
+        <!-- Botón flotante para silenciar / activar el sonido -->
+        <button
+          type="button"
+          class="mute-btn"
+          id="muteBtn"
+          aria-label="Silenciar o activar música"
+          aria-pressed="false"
+        >
+          <!-- Icono sonido activo -->
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <!-- Icono silenciado -->
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         DIAPOSITIVAS (SLIDES)
+         Cada <section class="slide"> representa una pantalla.
+         - data-audio: ruta del .mp3 que suena en esa diapositiva.
+         - Si dos seguidas tienen el mismo data-audio, la música no se reinicia.
+         ========================================================= -->
+    <div class="slides-viewport" id="slidesViewport">
+
+      <!-- 1. PORTADA (INTRO) -->
+      <section class="slide slide-intro is-active" data-audio="assets/audio/SCANDIC - Quevedo (Official Video) - Quevedo.mp3">
+        <div class="ambient-bg" aria-hidden="true">
+          <span class="blob blob-1"></span>
+          <span class="blob blob-2"></span>
+        </div>
+
+        <div class="slide-content center-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">EDICIÓN ESPECIAL · PARA TI</span>
+          <h1 class="hero-title anim-item" style="--delay: 0.15s;">
+            Nuestro<br />
+            <span class="text-gradient">2026</span><br />
+            Wrapped
+          </h1>
+          <p class="hero-subtitle anim-item" style="--delay: 0.25s;">
+            Sube el volumen, ponte cómoda y prepárate para revivir nuestros mejores momentos del año.
+          </p>
+
+          <button type="button" class="btn-primary anim-item" id="startBtn" style="--delay: 0.35s;">
+            <span>Empezar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <p class="tap-hint anim-item" style="--delay: 0.45s;">
+            Toca a la derecha para avanzar · izquierda para volver
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. ESTADÍSTICAS DEL AÑO -->
+      <section class="slide slide-stats" data-audio="assets/audio/SCANDIC - Quevedo (Official Video) - Quevedo.mp3">
+        <div class="slide-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">EL AÑO EN NÚMEROS</span>
+          <h2 class="slide-title anim-item" style="--delay: 0.12s;">
+            365 días dan para mucho cuando es contigo
+          </h2>
+
+          <div class="stats-grid">
+            <!-- Cambia data-count por tus números reales -->
+            <article class="stat-card anim-item" style="--delay: 0.2s;">
+              <span class="stat-number" data-count="365">0</span>
+              <span class="stat-label">días sumando recuerdos juntos</span>
+            </article>
+
+            <article class="stat-card anim-item" style="--delay: 0.3s;">
+              <span class="stat-number" data-count="1428" data-prefix="+">0</span>
+              <span class="stat-label">fotos nuevas en la galería (y las que faltan)</span>
+            </article>
+
+            <article class="stat-card stat-card-fun anim-item" style="--delay: 0.4s;">
+              <span class="stat-number" data-count="94">0</span>
+              <span class="stat-label">veces que dijiste "tengo frío" y acabaste con mi sudadera</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. NUESTRA BANDA SONORA -->
+      <section class="slide slide-music" data-audio="assets/audio/LA GRACIOSA - Quevedo ft. Elvis Crespo (Official Video)  EL BAIFO - Quevedo.mp3">
+        <div class="slide-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">NUESTRA BANDA SONORA</span>
+          <h2 class="slide-title anim-item" style="--delay: 0.12s;">
+            La canción que lo resumió todo
+          </h2>
+
+          <div class="vinyl-player anim-item" style="--delay: 0.22s;">
+            <!-- Vinilo giratorio -->
+            <div class="vinyl-stage" aria-hidden="true">
+              <div class="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-center">
+                  <img src="assets/img/cancion-cover.jpeg" alt="Portada de nuestra canción del año" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Datos de la canción: edita título, artista y frase -->
+            <div class="track-info">
+              <div class="track-badge">TOP #1 EN BUCLE</div>
+              <h3 class="track-name">LA GRACIOSA</h3>
+              <p class="track-artist">Quevedo ft. Elvis Crespo</p>
+
+              <div class="fake-progress" aria-hidden="true">
+                <span class="fake-progress-bar"></span>
+              </div>
+              <div class="fake-times" aria-hidden="true">
+                <span>1:24</span>
+                <span>3:42</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="slide-caption anim-item" style="--delay: 0.35s;">
+            Da igual cuántas veces sonara en el coche, siempre la cantábamos a gritos.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. TOP LUGARES -->
+      <section class="slide slide-places" data-audio="assets/audio/LA GRACIOSA - Quevedo ft. Elvis Crespo (Official Video)  EL BAIFO - Quevedo.mp3">
+        <div class="slide-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">MAPA DE 2026</span>
+          <h2 class="slide-title anim-item" style="--delay: 0.12s;">
+            Donde fuimos más felices
+          </h2>
+
+          <div class="places-stack">
+            <article class="place-card anim-item" style="--delay: 0.22s;">
+              <div class="place-icon" aria-hidden="true">☕</div>
+              <div class="place-body">
+                <span class="place-tag">SITIO MÁS VISITADO</span>
+                <h3>Nuestra cafetería de siempre</h3>
+                <p>Donde arreglábamos el mundo cada domingo por la tarde.</p>
+              </div>
+            </article>
+
+            <article class="place-card place-card-highlight anim-item" style="--delay: 0.34s;">
+              <div class="place-icon" aria-hidden="true">✈️</div>
+              <div class="place-body">
+                <span class="place-tag">ESCAPADA FAVORITA DE 2026</span>
+                <h3>Fin de semana en la costa</h3>
+                <p>Atardeceres interminables, cero prisas y las mejores cenas del año.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TOP MOMENTOS -->
+      <section class="slide slide-moment" data-audio="assets/audio/LA GRACIOSA - Quevedo ft. Elvis Crespo (Official Video)  EL BAIFO - Quevedo.mp3">
+        <div class="slide-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">TOP MOMENTOS</span>
+          <h2 class="slide-title anim-item" style="--delay: 0.12s;">
+            Si pudiera congelar un instante...
+          </h2>
+
+          <figure class="vertical-frame anim-item" style="--delay: 0.22s;">
+            <img src="assets/img/top-momento.jpeg" alt="Nuestro mejor momento de 2026" />
+            <figcaption class="frame-caption">
+              <span class="moment-date">AGOSTO 2026</span>
+              <p>Ese día en el que nos reímos hasta que nos dolió la cara y no queríamos que se acabara nunca.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6. PERSONALIDAD DE PAREJA (AURA) -->
+      <section class="slide slide-aura" data-audio="assets/audio/LA GRACIOSA - Quevedo ft. Elvis Crespo (Official Video)  EL BAIFO - Quevedo.mp3">
+        <div class="slide-content center-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">NUESTRA AURA DE PAREJA</span>
+
+          <div class="aura-orb anim-item" style="--delay: 0.15s;" aria-hidden="true">
+            <div class="aura-ring"></div>
+            <div class="aura-core">✨</div>
+          </div>
+
+          <h2 class="aura-title anim-item" style="--delay: 0.25s;">
+            Caos Bonito &amp;<br />Siestas Tácticas
+          </h2>
+
+          <ul class="traits-list anim-item" style="--delay: 0.35s;">
+            <li><span>01</span> Improvisamos planes a última hora (y salen bien)</li>
+            <li><span>02</span> Debates eternos sobre qué cenar hoy</li>
+            <li><span>03</span> Equipo invencible en los días buenos y en los malos</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. NUESTRO DICCIONARIO DE 2026 -->
+      <section class="slide slide-dictionary" data-audio="assets/audio/FLAKITO - Quevedo (Visualizer)  EL BAIFO - Quevedo.mp3">
+        <div class="slide-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">NUESTRO DICCIONARIO 2026</span>
+          <h2 class="slide-title anim-item" style="--delay: 0.12s;">
+            Frases que solo entendemos tú y yo
+          </h2>
+
+          <div class="dict-list">
+            <article class="dict-item anim-item" style="--delay: 0.2s;">
+              <span class="dict-quote">"En 5 minutos salgo"</span>
+              <p class="dict-meaning">Traducción real: todavía me estoy eligiendo la ropa y falta media hora.</p>
+            </article>
+
+            <article class="dict-item anim-item" style="--delay: 0.3s;">
+              <span class="dict-quote">"Solo un capítulo más"</span>
+              <p class="dict-meaning">Mentira piadosa que siempre termina a las 2 de la madrugada.</p>
+            </article>
+
+            <article class="dict-item anim-item" style="--delay: 0.4s;">
+              <span class="dict-quote">"¿Pedimos algo ligero?"</span>
+              <p class="dict-meaning">Acabamos pidiendo entrante, plato principal y dos postres.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. MI FOTO FAVORITA DEL AÑO -->
+      <section class="slide slide-favorite-photo" data-audio="assets/audio/FLAKITO - Quevedo (Visualizer)  EL BAIFO - Quevedo.mp3">
+        <div class="slide-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">MI FAVORITA DEL AÑO</span>
+          <h2 class="slide-title anim-item" style="--delay: 0.12s;">
+            Esta foto lo dice todo
+          </h2>
+
+          <div class="polaroid-card anim-item" style="--delay: 0.22s;">
+            <div class="polaroid-img-wrap">
+              <img src="assets/img/foto-favorita.jpeg" alt="Mi foto favorita nuestra de 2026" />
+            </div>
+            <p class="polaroid-dedication">
+              "Gracias por hacer que cada día normal parezca mi favorito. No cambiaría ni un segundo contigo."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. TARJETA RESUMEN Y CIERRE -->
+      <section class="slide slide-summary" data-audio="assets/audio/FLAKITO - Quevedo (Visualizer)  EL BAIFO - Quevedo.mp3">
+        <div class="slide-content">
+          <span class="eyebrow anim-item" style="--delay: 0.05s;">RESUMEN OFICIAL · 2026</span>
+          <h2 class="slide-title anim-item" style="--delay: 0.1s;">
+            Por un 2027 aún mejor
+          </h2>
+
+          <!-- Tarjeta compacta tipo Wrapped -->
+          <div class="summary-card anim-item" style="--delay: 0.18s;">
+            <div class="summary-row">
+              <span class="summary-label">🎵 Top Canción</span>
+              <strong class="summary-value">LA GRACIOSA – Quevedo</strong>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">📍 Top Lugar</span>
+              <strong class="summary-value">Escapada a la costa</strong>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">❤️ Dato Principal</span>
+              <strong class="summary-value">365 días eligiéndonos</strong>
+            </div>
+          </div>
+
+          <!-- Mensaje final emotivo -->
+          <p class="closing-message anim-item" style="--delay: 0.26s;">
+            Gracias por este año increíble, por tu paciencia, tus abrazos y tu forma de quererme. Lo mejor todavía está por llegar.
+          </p>
+
+          <!-- Vale sorpresa para 2027 -->
+          <div class="voucher-card anim-item" style="--delay: 0.34s;">
+            <div class="voucher-badge">🎁 VALE SORPRESA PARA 2027</div>
+            <p class="voucher-text">
+              Válido por: <strong>Una cena especial o escapada sorpresa</strong> (tú eliges fecha y yo me encargo de todo).
+            </p>
+          </div>
+
+          <!-- Botón para reiniciar la experiencia -->
+          <button type="button" class="btn-secondary anim-item" id="replayBtn" style="--delay: 0.42s;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Volver a verlo</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

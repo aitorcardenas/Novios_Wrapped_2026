@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a85"/>
+      <stop offset="50%" stop-color="#7928ca"/>
+      <stop offset="100%" stop-color="#191414"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="260" r="110" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.4)" stroke-width="4"/>
+  <path d="M270 215 L270 300 M270 215 L345 198 L345 282" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="252" cy="302" r="18" fill="#ffffff"/>
+  <circle cx="327" cy="284" r="18" fill="#ffffff"/>
+  <text x="300" y="435" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="700">PORTADA DEL DISCO</text>
+  <text x="300" y="475" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="system-ui, sans-serif" font-size="18">Sustituye por assets/img/cancion-cover.jpg</text>
+</svg>

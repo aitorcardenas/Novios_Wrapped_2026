@@ -133,6 +133,10 @@
     audioPool.forEach((audio) => {
       audio.muted = isMuted;
     });
+    const memoriesVideo = document.getElementById('memoriesVideo');
+    if (memoriesVideo) {
+      memoriesVideo.muted = isMuted;
+    }
     muteBtn.classList.toggle('is-muted', isMuted);
     muteBtn.setAttribute('aria-pressed', String(isMuted));
   }
@@ -177,6 +181,109 @@
   }
 
   /* =========================================================
+     2B. FLASHBACK RÁPIDO DE FOTOS Y CONTROL DE VIDEO
+     ========================================================= */
+
+  const MEMORIES_PHOTOS = [
+    'assets/fotos_recuerdos/56475873.jpeg',
+    'assets/fotos_recuerdos/foton en la playa.jpg',
+    'assets/fotos_recuerdos/fotos.jpg',
+    'assets/fotos_recuerdos/FullSizeRender 55.jpeg',
+    'assets/fotos_recuerdos/FullSizeRender 80.jpeg',
+    'assets/fotos_recuerdos/FullSizeRender.jpeg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.49.59_d7905403.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.06_5d28ca7a.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.06_6b6a1f80.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.06_d4b06838.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.06_dda4c36f.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.07_04db5e39.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.07_382a3732.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.07_6769fb34.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.07_de7f59d3.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.08_366cb9ee.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.08_688d0cec.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.08_dc489c97.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.08_dc6f2979.jpg',
+    'assets/fotos_recuerdos/Imagen de WhatsApp 2024-10-18 a las 16.50.09_266db4a1.jpg',
+    'assets/fotos_recuerdos/IMG_5684.JPG',
+    'assets/fotos_recuerdos/IMG_5690.JPG',
+    'assets/fotos_recuerdos/IMG_5694.JPG',
+    'assets/fotos_recuerdos/IMG_5701.JPG',
+    'assets/fotos_recuerdos/IMG_5704.JPG',
+    'assets/fotos_recuerdos/IMG_7770.jpeg',
+    'assets/fotos_recuerdos/IMG_7989.jpeg',
+    'assets/fotos_recuerdos/IMG_7990.jpeg',
+    'assets/fotos_recuerdos/IMG_7991.jpeg',
+    'assets/fotos_recuerdos/IMG_7994.jpeg',
+    'assets/fotos_recuerdos/IMG_7995.jpeg',
+    'assets/fotos_recuerdos/IMG_7996.jpeg',
+    'assets/fotos_recuerdos/IMG_8001.jpeg',
+    'assets/fotos_recuerdos/IMG_E5684.JPG',
+    'assets/fotos_recuerdos/IMG_E5701.JPG',
+    'assets/fotos_recuerdos/rebee.jpeg',
+    'assets/fotos_recuerdos/valldemosa.jpeg'
+  ];
+
+  let flashbackTimer = null;
+  let flashbackIndex = 0;
+
+  function preloadImage(src) {
+    const img = new Image();
+    img.src = src;
+  }
+
+  function startFlashback() {
+    stopFlashback();
+    const imgEl = document.getElementById('flashbackImg');
+    const counterEl = document.getElementById('flashbackCounter');
+    if (!imgEl || MEMORIES_PHOTOS.length === 0) return;
+
+    flashbackIndex = 0;
+    const renderFrame = () => {
+      imgEl.src = MEMORIES_PHOTOS[flashbackIndex];
+      if (counterEl) {
+        counterEl.textContent = `${flashbackIndex + 1} / ${MEMORIES_PHOTOS.length}`;
+      }
+      // Precarga las siguientes 2 fotos para evitar parpadeos
+      preloadImage(MEMORIES_PHOTOS[(flashbackIndex + 1) % MEMORIES_PHOTOS.length]);
+      preloadImage(MEMORIES_PHOTOS[(flashbackIndex + 2) % MEMORIES_PHOTOS.length]);
+    };
+
+    renderFrame();
+    flashbackTimer = setInterval(() => {
+      flashbackIndex = (flashbackIndex + 1) % MEMORIES_PHOTOS.length;
+      renderFrame();
+    }, 240);
+  }
+
+  function stopFlashback() {
+    if (flashbackTimer) {
+      clearInterval(flashbackTimer);
+      flashbackTimer = null;
+    }
+  }
+
+  function syncMediaForSlide(slide) {
+    if (slide.classList.contains('slide-flashback')) {
+      startFlashback();
+    } else {
+      stopFlashback();
+    }
+
+    const memoriesVideo = document.getElementById('memoriesVideo');
+    if (memoriesVideo) {
+      if (slide.classList.contains('slide-video')) {
+        memoriesVideo.muted = isMuted;
+        memoriesVideo.currentTime = 0;
+        const p = memoriesVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        memoriesVideo.pause();
+      }
+    }
+  }
+
+  /* =========================================================
      3. NAVEGACIÓN ENTRE DIAPOSITIVAS
      ========================================================= */
 
@@ -190,6 +297,7 @@
     updateProgressBars(currentIndex);
     animateCounters(slides[currentIndex]);
     syncAudioForSlide(currentIndex);
+    syncMediaForSlide(slides[currentIndex]);
   }
 
   function nextSlide() {
@@ -237,8 +345,8 @@
       return;
     }
 
-    // No interferir si se pulsa un botón o enlace
-    if (e.target.closest('button, a')) return;
+    // No interferir si se pulsa un botón, enlace o controles del video
+    if (e.target.closest('button, a, video')) return;
 
     // Si aún está en la portada y toca el lado derecho, desbloquea audio y empieza
     if (currentIndex === 0 && !isAudioUnlocked) {
